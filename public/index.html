@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatsApp Session Generator</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>WhatsApp Session ID Generator</h1>
+      <p class="subtitle">Create a session with QR Pair or Number Code Pair.</p>
+
+      <form id="sessionForm" class="card">
+        <div class="field-group">
+          <label>
+            <input type="radio" name="pairType" value="qr" checked />
+            QR Pair
+          </label>
+          <label>
+            <input type="radio" name="pairType" value="code" />
+            Number Code Pair
+          </label>
+        </div>
+
+        <label for="phoneNumber">WhatsApp Number (with country code)</label>
+        <input id="phoneNumber" type="text" placeholder="e.g. 919876543210" />
+
+        <button type="submit">Generate Session</button>
+      </form>
+
+      <section class="card result" id="resultCard">
+        <h2>Session Output</h2>
+        <p><strong>Session ID:</strong> <span id="sessionId">-</span></p>
+        <p><strong>Status:</strong> <span id="status">Idle</span></p>
+        <p><strong>Pairing Code:</strong> <span id="pairingCode">-</span></p>
+        <img id="qrImage" alt="QR code for WhatsApp pairing" hidden />
+      </section>
+
+      <section class="card log-card">
+        <h3>Live Log</h3>
+        <pre id="logOutput"></pre>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
